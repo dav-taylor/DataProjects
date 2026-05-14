@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DataAPI/DataAPI.csproj" />
+  <Project Path="DataParser/DataParser.csproj" />
+</Solution>
