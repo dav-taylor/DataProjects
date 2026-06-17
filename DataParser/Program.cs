@@ -57,7 +57,7 @@ if (args.ContainsAny("run", "process"))
     // *skipFields*  defines which columns should be skipped (not included in the output data file). 
     // Warning: Entire record must be less that 256 characters (so truncate appropriately if needed)
     Console.WriteLine("Parsing started");
-    await Parse.ParseAsync<DomainName>(fieldLimits: new() { [0] = 100 } );
+    await Parse.ParseAsync<DomainName>(fieldLimits: new() { [0] = 100 }, linePreprocessor: line => line + new string('\t',10)); // Add tabs for 11 field format
     await Parse.ParseAsync<TM>(fieldLimits: new() { [2] = 90, [3] = 70 }, dateFields: [5, 6, 7]);
     await Parse.ParseAsync<ACNC>(fieldLimits: new() { [1] = 90, [2] = 60, [5] = 60 }, dateFields: [6]);
     await Parse.ParseAsync<BusinessName>(fieldLimits: new() { [1] = 170 }, dateFields: [3, 4], skipFields: [0]);

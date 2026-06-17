@@ -8,7 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DataCoreLib" Version="0.1.0" />
+    <PackageReference Include="DataCoreLib" Version="0.1.1" />
+    <None Remove="data.zip" />
   </ItemGroup>
 
 </Project>
